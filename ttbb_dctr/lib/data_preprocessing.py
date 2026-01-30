@@ -14,11 +14,26 @@ def get_datasets_list(cfg):
     datasets = []
     for folder in folders:
         print(f"Processing folder {folder}")
-        exclude_samples = ["ttHTobb_ttToSemiLep", "TTbbSemiLeptonic_4f_tt+LF", "TTbbSemiLeptonic_4f_tt+C", "TTToSemiLeptonic_tt+B"]
         datasets_in_folder = list(filter(lambda x : x.endswith(".parquet"), os.listdir(folder)))
         datasets_in_folder = [dataset for dataset in datasets_in_folder if not any(s in dataset for s in cfg["exclude_samples"])]
         datasets_in_folder = [f"{folder}/{dataset}" for dataset in datasets_in_folder]
         datasets += datasets_in_folder
+    return datasets
+
+def get_datasets_list_by_year(cfg):
+    folders = cfg["folders"]
+    datasets = {}
+    for folder in folders:
+        print(f"Processing folder {folder}")
+        datasets_in_folder = list(filter(lambda x : x.endswith(".parquet"), os.listdir(folder)))
+        datasets_in_folder = [dataset for dataset in datasets_in_folder if not any(s in dataset for s in cfg["exclude_samples"])]
+        datasets_in_folder = [f"{folder}/{dataset}" for dataset in datasets_in_folder]
+        # Extract year as last folder
+        year = os.path.basename(folder)
+        years = ["2022_preEE","2022_postEE","2023_preBPix","2023_postBPix","2024"]
+        if year not in years:
+            raise ValueError(f"Year not in {years}")
+        datasets[year] = datasets_in_folder
     return datasets
 
 def get_cr_mask(events, params):
