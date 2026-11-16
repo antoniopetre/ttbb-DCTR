@@ -37,14 +37,16 @@ def get_datasets_list_by_year(cfg):
     return datasets
 
 def get_cr_mask(events, params):
-    tthbb_transformed_min = params.get("tthbb_transformed_min", 0.0)
-    tthbb_transformed_max = params.get("tthbb_transformed_max", 1.1)
     ttlf_max = params.get("ttlf_max", 1.1)
-    mask = (
-        (events.spanet_output.tthbb_transformed >= tthbb_transformed_min) &
-        (events.spanet_output.tthbb_transformed < tthbb_transformed_max) &
-        (events.spanet_output.ttlf < ttlf_max)
-    )
+    mask = events.spanet_output.ttlf < ttlf_max
+    # The tthbb_transformed score is not saved in all the datasets (e.g. Run 3): cut on it only if requested
+    if ("tthbb_transformed_min" in params) | ("tthbb_transformed_max" in params):
+        tthbb_transformed_min = params.get("tthbb_transformed_min", 0.0)
+        tthbb_transformed_max = params.get("tthbb_transformed_max", 1.1)
+        mask = mask & (
+            (events.spanet_output.tthbb_transformed >= tthbb_transformed_min) &
+            (events.spanet_output.tthbb_transformed < tthbb_transformed_max)
+        )
     return mask
 
 def get_ttlf_reweighting(events, cfg, mask=None):

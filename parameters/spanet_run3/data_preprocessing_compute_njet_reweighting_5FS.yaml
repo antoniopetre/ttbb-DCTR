@@ -1,0 +1,171 @@
+input:
+  folders:
+   - /eos/cms/store/group/phys_higgs/ttHbb/ntuples/ttHbb_export/training_multiplewp/nbjet_eff_btagsf/new_promptmvasf/spanet_inference/parquet_overall/2022_preEE
+   - /eos/cms/store/group/phys_higgs/ttHbb/ntuples/ttHbb_export/training_multiplewp/nbjet_eff_btagsf/new_promptmvasf/spanet_inference/parquet_overall/2022_postEE
+   - /eos/cms/store/group/phys_higgs/ttHbb/ntuples/ttHbb_export/training_multiplewp/nbjet_eff_btagsf/new_promptmvasf/spanet_inference/parquet_overall/2023_preBPix
+   - /eos/cms/store/group/phys_higgs/ttHbb/ntuples/ttHbb_export/training_multiplewp/nbjet_eff_btagsf/new_promptmvasf/spanet_inference/parquet_overall/2023_postBPix
+   - /eos/cms/store/group/phys_higgs/ttHbb/ntuples/ttHbb_export/training_multiplewp/nbjet_eff_btagsf/new_promptmvasf/spanet_inference/parquet_overall/2024
+    
+  exclude_samples:
+    - TTBBtoLNu2Q_4FS__ttC
+    - TTBBtoLNu2Q_4FS__ttLF
+    - TTBBto2L2Nu_4FS__ttC
+    - TTBBto2L2Nu_4FS__ttLF
+
+
+preprocessing:
+  spanet_model: /path/to/spanet_model.onnx
+  mapping_sample:
+    TTH_Hto2B: tthbb
+    TTHtoNon2B: tthnonbb
+    TTToLNu2Q_ttB: 5fs
+    TTTo2L2Nu_ttB: 5fs
+    TTBBtoLNu2Q_4FS_ttB: 4fs
+    TTBBto2L2Nu_4FS_ttB: 4fs
+    ttC: ttcc
+    ttLF: ttlf
+    TTLL_ML_to50: ttv
+    TTLL_ML_50: ttv
+    TTNuNu: ttv
+    TTLNu: ttv
+    TTW: ttv
+    TTZ: ttv
+    TWminus: singletop
+    TWplus: singletop
+    TBbarQ_tchannel: singletop
+    TbarBQ_tchannel: singletop
+    TBbarLNuB_schannel: singletop
+    TbarBLNuB_schannel: singletop
+    ZZ: vv
+    WZ: vv
+    WW: vv
+    WJetsToLNu: vjets
+    DYto2L-2Jets_MLL: vjets
+    DYto2L-PtLL_100_200_1J_PtLL_100_200_1J: vjets 
+    DYto2L-PtLL_200_400_2J_PtLL_200_400_2J: vjets
+    DYto2L-PtLL_400_600_1J_PtLL_400_600_1J: vjets
+    DYto2L-PtLL_400_600_2J_PtLL_400_600_2J: vjets
+    DYto2L-PtLL_600_1J_PtLL_600_1J: vjets
+    DYto2L-PtLL_600_2J_PtLL_600_2J: vjets
+    DATA: data
+
+  mapping_encoding:
+    5vs4fs:
+      TTH_Hto2B:  2
+      TTHtoNon2B: 2
+      TTToLNu2Q_ttB: 1
+      TTTo2L2Nu_ttB: 1
+      TTBBtoLNu2Q_4FS_ttB: 0
+      TTBBto2L2Nu_4FS_ttB: 0
+      ttC: 2
+      ttLF: 2
+      TTLL_ML_to50: 2
+      TTLL_ML_50: 2
+      TTNuNu: 2
+      TTLNu: 2
+      TTZ: 2
+      TTW: 2
+      TWminus: 2
+      TWplus: 2
+      TBbarQ_tchannel: 2
+      TbarBQ_tchannel: 2
+      TBbarLNuB_schannel: 2
+      TbarBLNuB_schannel: 2
+      ZZ: 2
+      WZ: 2
+      WW: 2
+      WJetsToLNu: 2
+      DYto2L-2Jets_MLL: 2
+      DYto2L-PtLL_100_200_1J_PtLL_100_200_1J: 2 
+      DYto2L-PtLL_200_400_2J_PtLL_200_400_2J: 2
+      DYto2L-PtLL_400_600_1J_PtLL_400_600_1J: 2
+      DYto2L-PtLL_400_600_2J_PtLL_400_600_2J: 2
+      DYto2L-PtLL_600_1J_PtLL_600_1J: 2
+      DYto2L-PtLL_600_2J_PtLL_600_2J: 2
+      DATA: 2
+
+    dctr:
+      TTH_Hto2B: 1
+      TTHtoNon2B: 1
+      TTToLNu2Q_ttB: 1
+      TTTo2L2Nu_ttB: 1
+      TTBBtoLNu2Q_4FS_ttB: 0
+      TTBBto2L2Nu_4FS_ttB: 0
+      ttC: 1
+      ttLF: 1
+      TTLL_ML_to50: 1
+      TTLL_ML_50: 1
+      TTNuNu: 1
+      TTLNu: 1
+      TTZ: 1
+      TTW: 1
+      TWminus: 1
+      TWplus: 1
+      TBbarQ_tchannel: 1
+      TbarBQ_tchannel: 1
+      TBbarLNuB_schannel: 1
+      TbarBLNuB_schannel: 1
+      ZZ: 1
+      WZ: 1
+      WW: 1
+      WJetsToLNu: 1
+      DYto2L-2Jets_MLL: 1
+      DYto2L-PtLL_100_200_1J_PtLL_100_200_1J: 1 
+      DYto2L-PtLL_200_400_2J_PtLL_200_400_2J: 1
+      DYto2L-PtLL_400_600_1J_PtLL_400_600_1J: 1
+      DYto2L-PtLL_400_600_2J_PtLL_400_600_2J: 1
+      DYto2L-PtLL_600_1J_PtLL_600_1J: 1
+      DYto2L-PtLL_600_2J_PtLL_600_2J: 1
+      DATA: 1
+
+  weights_scale:
+    TTH_Hto2B: -1.0
+    TTHtoNon2B: -1.0
+    TTToLNu2Q_ttB: 1.0
+    TTTo2L2Nu_ttB: 1.0
+    TTBBtoLNu2Q_4FS_ttB: 1.0
+    TTBBto2L2Nu_4FS_ttB: 1.0
+    ttC: -1.0
+    ttLF: -1.0
+    TTLL_ML_to50: -1.0
+    TTLL_ML_50: -1.0
+    TTNuNu: -1.0
+    TTLNu: -1.0
+    TTZ: -1.0
+    TTW: -1.0
+    TWminus: -1.0
+    TWplus: -1.0
+    TBbarQ_tchannel: -1.0
+    TbarBQ_tchannel: -1.0
+    TBbarLNuB_schannel: -1.0
+    TbarBLNuB_schannel: -1.0
+    ZZ: -1.0
+    WZ: -1.0
+    WW: -1.0
+    WJetsToLNu: -1.0
+    DYto2L-2Jets_MLL: -1.0
+    DYto2L-PtLL_100_200_1J_PtLL_100_200_1J: -1.0 
+    DYto2L-PtLL_200_400_2J_PtLL_200_400_2J: -1.0
+    DYto2L-PtLL_400_600_1J_PtLL_400_600_1J: -1.0
+    DYto2L-PtLL_400_600_2J_PtLL_400_600_2J: -1.0
+    DYto2L-PtLL_600_1J_PtLL_600_1J: -1.0
+    DYto2L-PtLL_600_2J_PtLL_600_2J: -1.0
+    DATA: 1.0
+
+  test_size: 0.2
+  shuffle: true
+  num_workers: 0
+
+  # njet reweighting computed on the fly
+  weights:
+    #njet_reweighting:
+    #  file: "/eos/home-g/gbonomel/tth/dctr/training_datasets/dataset_dctr_4j3b_reweighting_map.yaml"
+    #  key: baseline
+
+# not utilized in our case
+cuts:
+  apply_cr_cuts: false
+  #tthbb0p40To0p60_ttlf0p30:
+  #  tthbb_transformed_min: 0.5
+  #  tthbb_transformed_max: 0.8
+  #  ttlf_max: 0.5

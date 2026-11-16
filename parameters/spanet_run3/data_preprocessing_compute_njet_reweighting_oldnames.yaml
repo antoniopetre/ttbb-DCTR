@@ -1,0 +1,131 @@
+input:
+  folders:
+    - /eos/cms/store/group/phys_higgs/ttHbb/ntuples/ttHbb_export/training_5wps_multiplewp/no_triggerSF/semilep_channel/coffea_inference/2022_preEE
+    - /eos/cms/store/group/phys_higgs/ttHbb/ntuples/ttHbb_export/training_5wps_multiplewp/no_triggerSF/semilep_channel/coffea_inference/2022_postEE
+    - /eos/cms/store/group/phys_higgs/ttHbb/ntuples/ttHbb_export/training_5wps_multiplewp/no_triggerSF/semilep_channel/coffea_inference/2023_preBPix
+    - /eos/cms/store/group/phys_higgs/ttHbb/ntuples/ttHbb_export/training_5wps_multiplewp/no_triggerSF/semilep_channel/coffea_inference/2023_postBPix
+    - /eos/cms/store/group/phys_higgs/ttHbb/ntuples/ttHbb_export/training_5wps_multiplewp/no_triggerSF/semilep_channel/coffea_inference/2024
+    
+  exclude_samples:
+    #- TTH_Hto2B_genmatching
+    - TTToLNu2Q__ttB
+    - TTTo2L2Nu__ttB
+    - TTBBtoLNu2Q_4FS__ttC
+    - TTBBtoLNu2Q_4FS__ttLF
+    - TTBBto2L2Nu_4FS__ttC
+    - TTBBto2L2Nu_4FS__ttLF
+
+
+preprocessing:
+  spanet_model: /path/to/spanet_model.onnx
+  mapping_sample:
+    TTH_Hto2B: tthbb
+    TTHtoNon2B: tthnonbb
+    ttB: ttbb
+    ttC: ttcc
+    ttLF: ttlf
+    TTLL_ML_to50: ttv
+    TTLL_ML_50: ttv
+    TTNuNu: ttv
+    TTLNu: ttv
+    TTW: ttv
+    TTZ: ttv
+    TWminus: singletop
+    TWplus: singletop
+    TBbarQ_tchannel: singletop
+    TbarBQ_tchannel: singletop
+    TBbarLNuB_schannel: singletop
+    TbarBLNuB_schannel: singletop
+    ZZ: vv
+    WZ: vv
+    WW: vv
+    WJetsToLNu: vjets
+    DYto2L-2Jets_MLL: vjets
+    DYto2L-PtLL_100_200_1J_PtLL_100_200_1J: vjets 
+    DYto2L-PtLL_200_400_2J_PtLL_200_400_2J: vjets
+    DYto2L-PtLL_400_600_1J_PtLL_400_600_1J: vjets
+    DYto2L-PtLL_400_600_2J_PtLL_400_600_2J: vjets
+    DYto2L-PtLL_600_1J_PtLL_600_1J: vjets
+    DYto2L-PtLL_600_2J_PtLL_600_2J: vjets
+    DATA: data
+
+  mapping_encoding:
+    dctr:
+      TTH_Hto2B: 1
+      TTHtoNon2B: 1
+      ttB: 0
+      ttC: 1
+      ttLF: 1
+      TTLL_ML_to50: 1
+      TTLL_ML_50: 1
+      TTNuNu: 1
+      TTLNu: 1
+      TTZ: 1
+      TTW: 1
+      TWminus: 1
+      TWplus: 1
+      TBbarQ_tchannel: 1
+      TbarBQ_tchannel: 1
+      TBbarLNuB_schannel: 1
+      TbarBLNuB_schannel: 1
+      ZZ: 1
+      WZ: 1
+      WW: 1
+      WJetsToLNu: 1
+      DYto2L-2Jets_MLL: 1
+      DYto2L-PtLL_100_200_1J_PtLL_100_200_1J: 1 
+      DYto2L-PtLL_200_400_2J_PtLL_200_400_2J: 1
+      DYto2L-PtLL_400_600_1J_PtLL_400_600_1J: 1
+      DYto2L-PtLL_400_600_2J_PtLL_400_600_2J: 1
+      DYto2L-PtLL_600_1J_PtLL_600_1J: 1
+      DYto2L-PtLL_600_2J_PtLL_600_2J: 1
+      DATA: 1
+
+  weights_scale:
+    TTH_Hto2B: -1.0
+    TTHtoNon2B: -1.0
+    ttB: 1.0
+    ttC: -1.0
+    ttLF: -1.0
+    TTLL_ML_to50: -1.0
+    TTLL_ML_50: -1.0
+    TTNuNu: -1.0
+    TTLNu: -1.0
+    TTZ: -1.0
+    TTW: -1.0
+    TWminus: -1.0
+    TWplus: -1.0
+    TBbarQ_tchannel: -1.0
+    TbarBQ_tchannel: -1.0
+    TBbarLNuB_schannel: -1.0
+    TbarBLNuB_schannel: -1.0
+    ZZ: -1.0
+    WZ: -1.0
+    WW: -1.0
+    WJetsToLNu: -1.0
+    DYto2L-2Jets_MLL: -1.0
+    DYto2L-PtLL_100_200_1J_PtLL_100_200_1J: -1.0 
+    DYto2L-PtLL_200_400_2J_PtLL_200_400_2J: -1.0
+    DYto2L-PtLL_400_600_1J_PtLL_400_600_1J: -1.0
+    DYto2L-PtLL_400_600_2J_PtLL_400_600_2J: -1.0
+    DYto2L-PtLL_600_1J_PtLL_600_1J: -1.0
+    DYto2L-PtLL_600_2J_PtLL_600_2J: -1.0
+    DATA: 1.0
+
+  test_size: 0.2
+  shuffle: true
+  num_workers: 0
+
+  # njet reweighting computed on the fly
+  weights:
+    #njet_reweighting:
+    #  file: "/eos/home-g/gbonomel/tth/dctr/training_datasets/dataset_dctr_4j3b_reweighting_map.yaml"
+    #  key: baseline
+
+# not utilized in our case
+cuts:
+  apply_cr_cuts: false
+  #tthbb0p40To0p60_ttlf0p30:
+  #  tthbb_transformed_min: 0.5
+  #  tthbb_transformed_max: 0.8
+  #  ttlf_max: 0.5

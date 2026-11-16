@@ -1,107 +1,248 @@
 input:
   folders:
-    - /eos/cms/store/group/phys_higgs/ttHbb/ntuples/ttHbb_export/training_fixedwp_dec25/training_no_toppt_var/fixed_wp/dctr_lepton_veto/dctr_variables/parquet_overall/2022_preEE
-    - /eos/cms/store/group/phys_higgs/ttHbb/ntuples/ttHbb_export/training_fixedwp_dec25/training_no_toppt_var/fixed_wp/dctr_lepton_veto/dctr_variables/parquet_overall/2022_postEE
-    - /eos/cms/store/group/phys_higgs/ttHbb/ntuples/ttHbb_export/training_fixedwp_dec25/training_no_toppt_var/fixed_wp/dctr_lepton_veto/dctr_variables/parquet_overall/2023_preBPix
-    - /eos/cms/store/group/phys_higgs/ttHbb/ntuples/ttHbb_export/training_fixedwp_dec25/training_no_toppt_var/fixed_wp/dctr_lepton_veto/dctr_variables/parquet_overall/2023_postBPix
-    - /eos/cms/store/group/phys_higgs/ttHbb/ntuples/ttHbb_export/training_fixedwp_dec25/training_no_toppt_var/fixed_wp/dctr_lepton_veto/dctr_variables/parquet_overall/2024
+    - /eos/cms/store/group/phys_higgs/ttHbb/ntuples/ttHbb_export/training_5wps_multiplewp/no_triggerSF/dilep_channel/3j3b/dctr_inputs/parquet_overall/2022_preEE
+    - /eos/cms/store/group/phys_higgs/ttHbb/ntuples/ttHbb_export/training_5wps_multiplewp/no_triggerSF/dilep_channel/3j3b/dctr_inputs/parquet_overall/2022_postEE
+    - /eos/cms/store/group/phys_higgs/ttHbb/ntuples/ttHbb_export/training_5wps_multiplewp/no_triggerSF/dilep_channel/3j3b/dctr_inputs/parquet_overall/2023_preBPix
+    - /eos/cms/store/group/phys_higgs/ttHbb/ntuples/ttHbb_export/training_5wps_multiplewp/no_triggerSF/dilep_channel/3j3b/dctr_inputs/parquet_overall/2023_postBPix
+    - /eos/cms/store/group/phys_higgs/ttHbb/ntuples/ttHbb_export/training_5wps_multiplewp/no_triggerSF/dilep_channel/3j3b/dctr_inputs/parquet_overall/2024
     
   exclude_samples:
-    - TTH_Hto2B_genmatching
-    - TTToLNu2Q__ttB
-    - TTTo2L2Nu__ttB
-    - TTBBtoLNu2Q_4FS__ttC
-    - TTBBtoLNu2Q_4FS__ttLF
+    # ttB from 4FS TTBB and BBDPS, ttC/ttLF from inclusive TT
+    - TTBBto2L2Nu_ttC
+    - TTBBto2L2Nu_ttLF
+    - TTBBtoLNu2Q_ttC
+    - TTBBtoLNu2Q_ttLF
+    - TTto2L2Nu-BBDPS_ttC
+    - TTto2L2Nu-BBDPS_ttLF
+    - TTtoLNu2Q-BBDPS_ttC
+    - TTtoLNu2Q-BBDPS_ttLF
+    - TTTo2L2Nu_ttB
+    - TTToLNu2Q_ttB
 
 
 preprocessing:
   spanet_model: /path/to/spanet_model.onnx
   mapping_sample:
-    TTH_Hto2B: tthbb
+    MC_TTH_Hto2B_M-125: tthbb
+    MC_TTH-Hto2B-TTto2L2Nu_Par-M-125: tthbb
+    MC_TTH-Hto2B-TTtoLNu2Q_Par-M-125: tthbb
+    MC_TTH-HtoNon2B_Par-M-125: tthnonbb
+    MC_TTHtoNon2B_M-125: tthnonbb
     ttB: ttbb
     ttC: ttcc
     ttLF: ttlf
-    TTLL_ML_to50: ttv
-    TTLL_ML_50: ttv
-    TTNuNu: ttv
-    TTLNu: ttv
-    TTZ: ttv
-    TWminus: singletop
-    TWplus: singletop
-    TBbarQ_tchannel: singletop
-    TbarBQ_tchannel: singletop
-    TBbarLNuB_schannel: singletop
-    TbarBLNuB_schannel: singletop
-    ZZ: vv
-    WZ: vv
-    WW: vv
-    WJetsToLNu: vjets
-    DYto2L-2Jets_MLL: vjets
-    DYto2L-PtLL_100_200_1J_PtLL_100_200_1J: vjets 
-    DYto2L-PtLL_200_400_2J_PtLL_200_400_2J: vjets
-    DYto2L-PtLL_400_600_1J_PtLL_400_600_1J: vjets
-    DYto2L-PtLL_400_600_2J_PtLL_400_600_2J: vjets
-    DYto2L-PtLL_600_1J_PtLL_600_1J: vjets
-    DYto2L-PtLL_600_2J_PtLL_600_2J: vjets
+    MC_DYto2E_Bin-MLL-10to50: vjets
+    MC_DYto2E-2Jets_Bin-MLL-50: vjets
+    MC_DYto2L-4Jets_MLL-120_HT-100to400: vjets
+    MC_DYto2L-4Jets_MLL-120_HT-1500to2500: vjets
+    MC_DYto2L-4Jets_MLL-120_HT-2500: vjets
+    MC_DYto2L-4Jets_MLL-120_HT-400to800: vjets
+    MC_DYto2L-4Jets_MLL-120_HT-40to70: vjets
+    MC_DYto2L-4Jets_MLL-120_HT-70to100: vjets
+    MC_DYto2L-4Jets_MLL-120_HT-800to1500: vjets
+    MC_DYto2L-4Jets_MLL-4to50_HT-100to400: vjets
+    MC_DYto2L-4Jets_MLL-4to50_HT-1500to2500: vjets
+    MC_DYto2L-4Jets_MLL-4to50_HT-2500: vjets
+    MC_DYto2L-4Jets_MLL-4to50_HT-400to800: vjets
+    MC_DYto2L-4Jets_MLL-4to50_HT-40to70: vjets
+    MC_DYto2L-4Jets_MLL-4to50_HT-70to100: vjets
+    MC_DYto2L-4Jets_MLL-4to50_HT-800to1500: vjets
+    MC_DYto2L-4Jets_MLL-50to120_HT-100to400: vjets
+    MC_DYto2L-4Jets_MLL-50to120_HT-1500to2500: vjets
+    MC_DYto2L-4Jets_MLL-50to120_HT-2500: vjets
+    MC_DYto2L-4Jets_MLL-50to120_HT-400to800: vjets
+    MC_DYto2L-4Jets_MLL-50to120_HT-40to70: vjets
+    MC_DYto2L-4Jets_MLL-50to120_HT-70to100: vjets
+    MC_DYto2L-4Jets_MLL-50to120_HT-800to1500: vjets
+    MC_DYto2Mu-2Jets_Bin-MLL-50: vjets
+    MC_DYto2Mu_Bin-MLL-10to50: vjets
+    MC_DYto2Tau-2Jets_Bin-MLL-50: vjets
+    MC_TWminusto2L2Nu: singletop
+    MC_TWminustoLNu2Q: singletop
+    MC_TbarWplusto2L2Nu: singletop
+    MC_TbarWplustoLNu2Q: singletop
+    MC_TBbarQtoLNu-t-channel-4FS: singletop
+    MC_TbarBQtoLNu-t-channel-4FS: singletop
+    MC_TBbartoLplusNuBbar-s-channel-4FS: singletop
+    MC_TbarBtoLminusNuB-s-channel-4FS: singletop
+    MC_TTLL_Bin-MLL-4to50: ttv
+    MC_TTLL_Bin-MLL-50: ttv
+    MC_TTLL_MLL-4to50: ttv
+    MC_TTLL_MLL-50: ttv
+    MC_TTLNu-1Jets: ttv
+    MC_TTNuNu: ttv
+    MC_TTW-WtoQQ-1Jets: ttv
+    MC_TTZ-ZtoQQ-1Jets: ttv
+    MC_TTZ-ZtoQQ-TTto2L2Nu-1Jets: ttv
+    MC_TTZ-ZtoQQ-TTtoLNu2Q-1Jets: ttv
+    MC_WtoLNu-4Jets_Bin-HT-100to400-MLNu-0to120: vjets
+    MC_WtoLNu-4Jets_Bin-HT-100to400-MLNu-120: vjets
+    MC_WtoLNu-4Jets_Bin-HT-1500to2500-MLNu-0to120: vjets
+    MC_WtoLNu-4Jets_Bin-HT-1500to2500-MLNu-120: vjets
+    MC_WtoLNu-4Jets_Bin-HT-400to800-MLNu-0to120: vjets
+    MC_WtoLNu-4Jets_Bin-HT-400to800-MLNu-120: vjets
+    MC_WtoLNu-4Jets_Bin-HT-40to100-MLNu-0to120: vjets
+    MC_WtoLNu-4Jets_Bin-HT-800to1500-MLNu-0to120: vjets
+    MC_WtoLNu-4Jets_Bin-HT-800to1500-MLNu-120: vjets
+    MC_WtoLNu-4Jets_MLNu-0to120_HT-100to400: vjets
+    MC_WtoLNu-4Jets_MLNu-0to120_HT-1500to2500: vjets
+    MC_WtoLNu-4Jets_MLNu-0to120_HT-400to800: vjets
+    MC_WtoLNu-4Jets_MLNu-0to120_HT-40to100: vjets
+    MC_WtoLNu-4Jets_MLNu-0to120_HT-800to1500: vjets
+    MC_WtoLNu-4Jets_MLNu-120_HT-100to400: vjets
+    MC_WtoLNu-4Jets_MLNu-120_HT-1500to2500: vjets
+    MC_WtoLNu-4Jets_MLNu-120_HT-400to800: vjets
+    MC_WtoLNu-4Jets_MLNu-120_HT-40to100: vjets
+    MC_WtoLNu-4Jets_MLNu-120_HT-800to1500: vjets
     DATA: data
 
   mapping_encoding:
     dctr:
-      TTH_Hto2B: 1
+      MC_TTH_Hto2B_M-125: 1
+      MC_TTH-Hto2B-TTto2L2Nu_Par-M-125: 1
+      MC_TTH-Hto2B-TTtoLNu2Q_Par-M-125: 1
       ttB: 0
       ttC: 1
       ttLF: 1
-      TTLL_ML_to50: 1
-      TTLL_ML_50: 1
-      TTNuNu: 1
-      TTLNu: 1
-      TTZ: 1
-      TWminus: 1
-      TWplus: 1
-      TBbarQ_tchannel: 1
-      TbarBQ_tchannel: 1
-      TBbarLNuB_schannel: 1
-      TbarBLNuB_schannel: 1
-      ZZ: 1
-      WZ: 1
-      WW: 1
-      WJetsToLNu: 1
-      DYto2L-2Jets_MLL: 1
-      DYto2L-PtLL_100_200_1J_PtLL_100_200_1J: 1 
-      DYto2L-PtLL_200_400_2J_PtLL_200_400_2J: 1
-      DYto2L-PtLL_400_600_1J_PtLL_400_600_1J: 1
-      DYto2L-PtLL_400_600_2J_PtLL_400_600_2J: 1
-      DYto2L-PtLL_600_1J_PtLL_600_1J: 1
-      DYto2L-PtLL_600_2J_PtLL_600_2J: 1
+      MC_TTLL_Bin-MLL-4to50: 1
+      MC_TTLL_Bin-MLL-50: 1
+      MC_TTLL_MLL-4to50: 1
+      MC_TTLL_MLL-50: 1
+      MC_TTLNu-1Jets: 1
+      MC_TTNuNu: 1
+      MC_TTW-WtoQQ-1Jets: 1
+      MC_TTZ-ZtoQQ-1Jets: 1
+      MC_TTZ-ZtoQQ-TTto2L2Nu-1Jets: 1
+      MC_TTZ-ZtoQQ-TTtoLNu2Q-1Jets: 1
+      MC_TWminusto2L2Nu: 1
+      MC_TWminustoLNu2Q: 1
+      MC_TbarWplusto2L2Nu: 1  
+      MC_TbarWplustoLNu2Q: 1  
+      MC_TBbarQtoLNu-t-channel-4FS: 1
+      MC_TbarBQtoLNu-t-channel-4FS: 1
+      MC_TBbartoLplusNuBbar-s-channel-4FS: 1
+      MC_TbarBtoLminusNuB-s-channel-4FS: 1
+      MC_TTH-HtoNon2B_Par-M-125: 1
+      MC_TTHtoNon2B_M-125: 1
+      MC_DYto2E_Bin-MLL-10to50: 1
+      MC_DYto2E-2Jets_Bin-MLL-50: 1 
+      MC_DYto2L-4Jets_MLL-120_HT-100to400: 1
+      MC_DYto2L-4Jets_MLL-120_HT-1500to2500: 1
+      MC_DYto2L-4Jets_MLL-120_HT-2500: 1
+      MC_DYto2L-4Jets_MLL-120_HT-400to800: 1
+      MC_DYto2L-4Jets_MLL-120_HT-40to70: 1
+      MC_DYto2L-4Jets_MLL-120_HT-70to100: 1
+      MC_DYto2L-4Jets_MLL-120_HT-800to1500: 1
+      MC_DYto2L-4Jets_MLL-4to50_HT-100to400: 1
+      MC_DYto2L-4Jets_MLL-4to50_HT-1500to2500: 1
+      MC_DYto2L-4Jets_MLL-4to50_HT-2500: 1
+      MC_DYto2L-4Jets_MLL-4to50_HT-400to800: 1
+      MC_DYto2L-4Jets_MLL-4to50_HT-40to70: 1
+      MC_DYto2L-4Jets_MLL-4to50_HT-70to100: 1
+      MC_DYto2L-4Jets_MLL-4to50_HT-800to1500: 1
+      MC_DYto2L-4Jets_MLL-50to120_HT-100to400: 1
+      MC_DYto2L-4Jets_MLL-50to120_HT-1500to2500: 1
+      MC_DYto2L-4Jets_MLL-50to120_HT-2500: 1
+      MC_DYto2L-4Jets_MLL-50to120_HT-400to800: 1
+      MC_DYto2L-4Jets_MLL-50to120_HT-40to70: 1
+      MC_DYto2L-4Jets_MLL-50to120_HT-70to100: 1
+      MC_DYto2L-4Jets_MLL-50to120_HT-800to1500: 1
+      MC_DYto2Mu-2Jets_Bin-MLL-50: 1
+      MC_DYto2Mu_Bin-MLL-10to50: 1
+      MC_DYto2Tau-2Jets_Bin-MLL-50: 1
+      MC_WtoLNu-4Jets_Bin-HT-100to400-MLNu-0to120: 1
+      MC_WtoLNu-4Jets_Bin-HT-100to400-MLNu-120: 1
+      MC_WtoLNu-4Jets_Bin-HT-1500to2500-MLNu-0to120: 1
+      MC_WtoLNu-4Jets_Bin-HT-1500to2500-MLNu-120: 1
+      MC_WtoLNu-4Jets_Bin-HT-400to800-MLNu-0to120: 1
+      MC_WtoLNu-4Jets_Bin-HT-400to800-MLNu-120: 1
+      MC_WtoLNu-4Jets_Bin-HT-40to100-MLNu-0to120: 1
+      MC_WtoLNu-4Jets_Bin-HT-800to1500-MLNu-0to120: 1
+      MC_WtoLNu-4Jets_Bin-HT-800to1500-MLNu-120: 1
+      MC_WtoLNu-4Jets_MLNu-0to120_HT-100to400: 1
+      MC_WtoLNu-4Jets_MLNu-0to120_HT-1500to2500: 1
+      MC_WtoLNu-4Jets_MLNu-0to120_HT-400to800: 1
+      MC_WtoLNu-4Jets_MLNu-0to120_HT-40to100: 1
+      MC_WtoLNu-4Jets_MLNu-0to120_HT-800to1500: 1
+      MC_WtoLNu-4Jets_MLNu-120_HT-100to400: 1
+      MC_WtoLNu-4Jets_MLNu-120_HT-1500to2500: 1
+      MC_WtoLNu-4Jets_MLNu-120_HT-400to800: 1
+      MC_WtoLNu-4Jets_MLNu-120_HT-40to100: 1
+      MC_WtoLNu-4Jets_MLNu-120_HT-800to1500: 1
       DATA: 1
 
   weights_scale:
-    TTH_Hto2B: -1.0
+    MC_TTH_Hto2B_M-125: -1.0
+    MC_TTH-Hto2B-TTto2L2Nu_Par-M-125: -1.0
+    MC_TTH-Hto2B-TTtoLNu2Q_Par-M-125: -1.0
     ttB: 1.0
     ttC: -1.0
     ttLF: -1.0
-    TTLL_ML_to50: -1.0
-    TTLL_ML_50: -1.0
-    TTNuNu: -1.0
-    TTLNu: -1.0
-    TTZ: -1.0
-    TWminus: -1.0
-    TWplus: -1.0
-    TBbarQ_tchannel: -1.0
-    TbarBQ_tchannel: -1.0
-    TBbarLNuB_schannel: -1.0
-    TbarBLNuB_schannel: -1.0
-    ZZ: -1.0
-    WZ: -1.0
-    WW: -1.0
-    WJetsToLNu: -1.0
-    DYto2L-2Jets_MLL: -1.0
-    DYto2L-PtLL_100_200_1J_PtLL_100_200_1J: -1.0 
-    DYto2L-PtLL_200_400_2J_PtLL_200_400_2J: -1.0
-    DYto2L-PtLL_400_600_1J_PtLL_400_600_1J: -1.0
-    DYto2L-PtLL_400_600_2J_PtLL_400_600_2J: -1.0
-    DYto2L-PtLL_600_1J_PtLL_600_1J: -1.0
-    DYto2L-PtLL_600_2J_PtLL_600_2J: -1.0
+    MC_TTLL_Bin-MLL-4to50: -1.0
+    MC_TTLL_Bin-MLL-50: -1.0
+    MC_TTLL_MLL-4to50: -1.0
+    MC_TTLL_MLL-50: -1.0
+    MC_TTLNu-1Jets: -1.0
+    MC_TTNuNu: -1.0
+    MC_TTW-WtoQQ-1Jets: -1.0
+    MC_TTZ-ZtoQQ-1Jets: -1.0
+    MC_TTZ-ZtoQQ-TTto2L2Nu-1Jets: -1.0
+    MC_TTZ-ZtoQQ-TTtoLNu2Q-1Jets: -1.0
+    MC_TWminusto2L2Nu: -1.0
+    MC_TWminustoLNu2Q: -1.0
+    MC_TbarWplusto2L2Nu: -1.0
+    MC_TbarWplustoLNu2Q: -1.0
+    MC_TBbarQtoLNu-t-channel-4FS: -1.0
+    MC_TbarBQtoLNu-t-channel-4FS: -1.0
+    MC_TBbartoLplusNuBbar-s-channel-4FS: -1.0
+    MC_TbarBtoLminusNuB-s-channel-4FS: -1.0
+    MC_TTH-HtoNon2B_Par-M-125: -1.0
+    MC_TTHtoNon2B_M-125: -1.0
+    MC_DYto2E_Bin-MLL-10to50: -1.0
+    MC_DYto2E-2Jets_Bin-MLL-50: -1.0
+    MC_DYto2L-4Jets_MLL-120_HT-100to400: -1.0
+    MC_DYto2L-4Jets_MLL-120_HT-1500to2500: -1.0
+    MC_DYto2L-4Jets_MLL-120_HT-2500: -1.0
+    MC_DYto2L-4Jets_MLL-120_HT-400to800: -1.0
+    MC_DYto2L-4Jets_MLL-120_HT-40to70: -1.0
+    MC_DYto2L-4Jets_MLL-120_HT-70to100: -1.0
+    MC_DYto2L-4Jets_MLL-120_HT-800to1500: -1.0
+    MC_DYto2L-4Jets_MLL-4to50_HT-100to400: -1.0
+    MC_DYto2L-4Jets_MLL-4to50_HT-1500to2500: -1.0
+    MC_DYto2L-4Jets_MLL-4to50_HT-2500: -1.0
+    MC_DYto2L-4Jets_MLL-4to50_HT-400to800: -1.0
+    MC_DYto2L-4Jets_MLL-4to50_HT-40to70: -1.0
+    MC_DYto2L-4Jets_MLL-4to50_HT-70to100: -1.0
+    MC_DYto2L-4Jets_MLL-4to50_HT-800to1500: -1.0
+    MC_DYto2L-4Jets_MLL-50to120_HT-100to400: -1.0
+    MC_DYto2L-4Jets_MLL-50to120_HT-1500to2500: -1.0
+    MC_DYto2L-4Jets_MLL-50to120_HT-2500: -1.0
+    MC_DYto2L-4Jets_MLL-50to120_HT-400to800: -1.0
+    MC_DYto2L-4Jets_MLL-50to120_HT-40to70: -1.0
+    MC_DYto2L-4Jets_MLL-50to120_HT-70to100: -1.0
+    MC_DYto2L-4Jets_MLL-50to120_HT-800to1500: -1.0
+    MC_DYto2Mu-2Jets_Bin-MLL-50: -1.0
+    MC_DYto2Mu_Bin-MLL-10to50: -1.0
+    MC_DYto2Tau-2Jets_Bin-MLL-50: -1.0
+    MC_WtoLNu-4Jets_Bin-HT-100to400-MLNu-0to120: -1.0
+    MC_WtoLNu-4Jets_Bin-HT-100to400-MLNu-120: -1.0
+    MC_WtoLNu-4Jets_Bin-HT-1500to2500-MLNu-0to120: -1.0
+    MC_WtoLNu-4Jets_Bin-HT-1500to2500-MLNu-120: -1.0
+    MC_WtoLNu-4Jets_Bin-HT-400to800-MLNu-0to120: -1.0
+    MC_WtoLNu-4Jets_Bin-HT-400to800-MLNu-120: -1.0
+    MC_WtoLNu-4Jets_Bin-HT-40to100-MLNu-0to120: -1.0
+    MC_WtoLNu-4Jets_Bin-HT-800to1500-MLNu-0to120: -1.0
+    MC_WtoLNu-4Jets_Bin-HT-800to1500-MLNu-120: -1.0
+    MC_WtoLNu-4Jets_MLNu-0to120_HT-100to400: -1.0 
+    MC_WtoLNu-4Jets_MLNu-0to120_HT-1500to2500: -1.0
+    MC_WtoLNu-4Jets_MLNu-0to120_HT-400to800: -1.0
+    MC_WtoLNu-4Jets_MLNu-0to120_HT-40to100: -1.0
+    MC_WtoLNu-4Jets_MLNu-0to120_HT-800to1500: -1.0
+    MC_WtoLNu-4Jets_MLNu-120_HT-100to400: -1.0
+    MC_WtoLNu-4Jets_MLNu-120_HT-1500to2500: -1.0
+    MC_WtoLNu-4Jets_MLNu-120_HT-400to800: -1.0
+    MC_WtoLNu-4Jets_MLNu-120_HT-40to100: -1.0
+    MC_WtoLNu-4Jets_MLNu-120_HT-800to1500: -1.0
     DATA: 1.0
 
   test_size: 0.2
@@ -114,9 +255,12 @@ preprocessing:
     #  file: "/eos/home-g/gbonomel/tth/dctr/training_datasets/dataset_dctr_4j3b_reweighting_map.yaml"
     #  key: baseline
 
-# not utilized in our case
+# Each region below is saved as a separate dataset named after the region (e.g. *_ttlf0p20_train_*.parquet)
 cuts:
-  tthbb0p40To0p60_ttlf0p30:
-    tthbb_transformed_min: 0.5
-    tthbb_transformed_max: 0.8
-    ttlf_max: 0.5
+  apply_cr_cuts: false
+  #ttlf0p20:
+  #  ttlf_max: 0.2
+  #tthbb0p40To0p60_ttlf0p30:
+  #  tthbb_transformed_min: 0.5
+  #  tthbb_transformed_max: 0.8
+  #  ttlf_max: 0.5
