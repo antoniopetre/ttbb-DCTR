@@ -30,7 +30,8 @@ def get_datasets_list_by_year(cfg):
         datasets_in_folder = [f"{folder}/{dataset}" for dataset in datasets_in_folder]
         # Extract year as last folder
         year = os.path.basename(folder)
-        years = ["2022_preEE","2022_postEE","2023_preBPix","2023_postBPix","2024"]
+        #years = ["2022_preEE","2022_postEE","2023_preBPix","2023_postBPix","2024"]
+        years = ['2016_PreVFP_v15', '2016_PostVFP_v15', '2017_v15', '2018_v15']
         if year not in years:
             raise ValueError(f"Year not in {years}")
         datasets[year] = datasets_in_folder
@@ -82,20 +83,29 @@ def get_input_features(events, mask=None, only=None):
         "drbb_min" : events.events.drbb_min,
         "detabb_min" : events.events.detabb_min,
         "dphibb_min" : events.events.dphibb_min,
-        "jet_pt_1" : events.JetGood.pt[:,0],
-        "jet_pt_2" : events.JetGood.pt[:,1],
-        "jet_pt_3" : events.JetGood.pt[:,2],
-        "jet_pt_4" : events.JetGood.pt[:,3],
-        "bjet_pt_1" : events.BJetGood.pt[:,0],
-        "bjet_pt_2" : events.BJetGood.pt[:,1],
-        "bjet_pt_3" : events.BJetGood.pt[:,2],
+        #"jet_pt_1" : events.JetGood.pt[:,0],
+        #"jet_pt_2" : events.JetGood.pt[:,1],
+        #"jet_pt_3" : events.JetGood.pt[:,2],
+        #"jet_pt_4" : events.JetGood.pt[:,3],
+        #"bjet_pt_1" : events.BJetGood.pt[:,0],
+        #"bjet_pt_2" : events.BJetGood.pt[:,1],
+        #"bjet_pt_3" : events.BJetGood.pt[:,2],
         "jet_eta_1" : events.JetGood.eta[:,0],
         "jet_eta_2" : events.JetGood.eta[:,1],
         "jet_eta_3" : events.JetGood.eta[:,2],
         "jet_eta_4" : events.JetGood.eta[:,3],
+        "jet_eta_5" : events.JetGood.eta[:,4],
         "bjet_eta_1" : events.BJetGood.eta[:,0],
         "bjet_eta_2" : events.BJetGood.eta[:,1],
         "bjet_eta_3" : events.BJetGood.eta[:,2],
+        "jet_pt_1" : events.JetGood.bRegPt[:,0],
+        "jet_pt_2" : events.JetGood.bRegPt[:,1],
+        "jet_pt_3" : events.JetGood.bRegPt[:,2],
+        "jet_pt_4" : events.JetGood.bRegPt[:,3],
+        "jet_pt_5" : events.JetGood.bRegPt[:,4],
+        "bjet_pt_1" : events.BJetGood.bRegPt[:,0],
+        "bjet_pt_2" : events.BJetGood.bRegPt[:,1],
+        "bjet_pt_3" : events.BJetGood.bRegPt[:,2],
     }
     if only is not None:
         input_features = {k : v for k, v in input_features.items() if k in only}

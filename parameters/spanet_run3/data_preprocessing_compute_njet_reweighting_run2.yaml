@@ -1,0 +1,200 @@
+input:
+  folders:
+    - /eos/user/a/adpetre/export_spanet_Oct28/run_inference/dctr_inputs/parquet_overall/2016_PreVFP_v15
+    - /eos/user/a/adpetre/export_spanet_Oct28/run_inference/dctr_inputs/parquet_overall/2016_PostVFP_v15
+    - /eos/user/a/adpetre/export_spanet_Oct28/run_inference/dctr_inputs/parquet_overall/2017_v15
+    - /eos/user/a/adpetre/export_spanet_Oct28/run_inference/dctr_inputs/parquet_overall/2018_v15
+    
+  exclude_samples:
+    # ttB from 4FS TTBB and BBDPS, ttC/ttLF from inclusive TT
+    - TTBBto2L2Nu_ttC
+    - TTBBto2L2Nu_ttLF
+    - TTBBtoLNu2Q_ttC
+    - TTBBtoLNu2Q_ttLF
+    - TTto2L2Nu-BBDPS_ttC
+    - TTto2L2Nu-BBDPS_ttLF
+    - TTtoLNu2Q-BBDPS_ttC
+    - TTtoLNu2Q-BBDPS_ttLF
+    - TTTo2L2Nu_ttB
+    - TTToLNu2Q_ttB
+
+    - TTBBto4Q_ttC
+    - TTBBto4Q_ttLF
+    - TTBBto4Q_ttC
+    - TTBBto4Q_ttLF
+    - TTto4Q-BBDPS_ttC
+    - TTto4Q-BBDPS_ttLF
+    - TTto4Q-BBDPS_ttC
+    - TTto4Q-BBDPS_ttLF
+    - TTTo4Q_ttB
+    - TTTo4Q_ttB
+
+
+preprocessing:
+  spanet_model: /eos/home-a/adpetre/pocket_coffea_jobs/spanet_SL_logs/spanet_output/version_0_copy.onnx
+  mapping_sample:
+    MC_ttHTobb_M125: tthbb
+    MC_ttHToNonbb_M125: tthnonbb
+    ttB: ttbb
+    ttC: ttcc
+    ttLF: ttlf
+    
+    MC_ST_s-channel_4f_leptonDecays: singlet
+    MC_ST_tW_top_5f_NoFullyHadronicDecays: singlet
+    MC_ST_t-channel_antitop_4f_InclusiveDecays: singlet
+    MC_ST_tW_antitop_5f_NoFullyHadronicDecays: singlet
+    MC_ST_t-channel_top_4f_InclusiveDecays: singlet
+
+    MC_TTZToQQ: ttv
+    MC_TTZToLLNuNu_M-10: ttv
+    MC_TTWJetsToLNu: ttv
+    MC_TTWJetsToQQ: ttv
+    MC_TTTT: ttv
+
+    MC_WJetsToLNu_HT-70To100: vjets
+    MC_WJetsToLNu_HT-100To200: vjets
+    MC_WJetsToLNu_HT-200To400: vjets
+    MC_WJetsToLNu_HT-400To600: vjets
+    MC_WJetsToLNu_HT-600To800: vjets
+    MC_WJetsToLNu_HT-800To1200: vjets
+    MC_WJetsToLNu_HT-1200To2500: vjets
+    MC_WJetsToLNu_HT-2500ToInf: vjets
+
+    MC_DYJetsToLL_M-10to50: vjets
+    MC_DYJetsToLL_M-50_HT-70to100: vjets
+    MC_DYJetsToLL_M-50_HT-100to200: vjets
+    MC_DYJetsToLL_M-50_HT-200to400: vjets
+    MC_DYJetsToLL_M-50_HT-400to600: vjets
+    MC_DYJetsToLL_M-50_HT-600to800: vjets
+    MC_DYJetsToLL_M-50_HT-800to1200: vjets
+    MC_DYJetsToLL_M-50_HT-1200to2500: vjets
+    MC_DYJetsToLL_M-50_HT-2500toInf: vjets
+
+    MC_WplusH_HToBB_WToLNu_M-125: VH
+    MC_WminusH_HToBB_WToLNu_M-125: VH
+    MC_ZH_HToBB_ZToLL_M-125: VH
+
+    MC_WW: VV
+    MC_WZ: VV
+    MC_ZZ: VV
+
+    DATA: data
+
+  mapping_encoding:
+    dctr:
+      MC_ttHTobb_M125: 1
+      MC_ttHToNonbb_M125: 1
+      ttB: 0
+      ttC: 1
+      ttLF: 1
+    
+      MC_ST_s-channel_4f_leptonDecays: 1
+      MC_ST_tW_top_5f_NoFullyHadronicDecays: 1
+      MC_ST_t-channel_antitop_4f_InclusiveDecays: 1
+      MC_ST_tW_antitop_5f_NoFullyHadronicDecays: 1
+      MC_ST_t-channel_top_4f_InclusiveDecays: 1
+
+      MC_TTZToQQ: 1
+      MC_TTZToLLNuNu_M-10: 1
+      MC_TTWJetsToLNu: 1
+      MC_TTWJetsToQQ: 1
+      MC_TTTT: 1
+
+      MC_WJetsToLNu_HT-70To100: 1
+      MC_WJetsToLNu_HT-100To200: 1
+      MC_WJetsToLNu_HT-200To400: 1
+      MC_WJetsToLNu_HT-400To600: 1
+      MC_WJetsToLNu_HT-600To800: 1
+      MC_WJetsToLNu_HT-800To1200: 1
+      MC_WJetsToLNu_HT-1200To2500: 1
+      MC_WJetsToLNu_HT-2500ToInf: 1
+
+      MC_DYJetsToLL_M-10to50: 1
+      MC_DYJetsToLL_M-50_HT-70to100: 1
+      MC_DYJetsToLL_M-50_HT-100to200: 1
+      MC_DYJetsToLL_M-50_HT-200to400: 1
+      MC_DYJetsToLL_M-50_HT-400to600: 1
+      MC_DYJetsToLL_M-50_HT-600to800: 1
+      MC_DYJetsToLL_M-50_HT-800to1200: 1
+      MC_DYJetsToLL_M-50_HT-1200to2500: 1
+      MC_DYJetsToLL_M-50_HT-2500toInf: 1
+
+      MC_WplusH_HToBB_WToLNu_M-125: 1
+      MC_WminusH_HToBB_WToLNu_M-125: 1
+      MC_ZH_HToBB_ZToLL_M-125: 1
+
+      MC_WW: 1
+      MC_WZ: 1
+      MC_ZZ: 1
+
+      DATA: 1
+
+  weights_scale:
+
+    MC_ttHTobb_M125: -1.
+    MC_ttHToNonbb_M125: -1.
+    ttB: 1.
+    ttC: -1.
+    ttLF: -1.
+
+    MC_ST_s-channel_4f_leptonDecays: -1.
+    MC_ST_tW_top_5f_NoFullyHadronicDecays: -1.
+    MC_ST_t-channel_antitop_4f_InclusiveDecays: -1.
+    MC_ST_tW_antitop_5f_NoFullyHadronicDecays: -1.
+    MC_ST_t-channel_top_4f_InclusiveDecays: -1.
+
+    MC_TTZToQQ: -1.
+    MC_TTZToLLNuNu_M-10: -1.
+    MC_TTWJetsToLNu: -1.
+    MC_TTWJetsToQQ: -1.
+    MC_TTTT: -1.
+
+    MC_WJetsToLNu_HT-70To100: -1.
+    MC_WJetsToLNu_HT-100To200: -1.
+    MC_WJetsToLNu_HT-200To400: -1.
+    MC_WJetsToLNu_HT-400To600: -1.
+    MC_WJetsToLNu_HT-600To800: -1.
+    MC_WJetsToLNu_HT-800To1200: -1.
+    MC_WJetsToLNu_HT-1200To2500: -1.
+    MC_WJetsToLNu_HT-2500ToInf: -1.
+
+    MC_DYJetsToLL_M-10to50: -1.
+    MC_DYJetsToLL_M-50_HT-70to100: -1.
+    MC_DYJetsToLL_M-50_HT-100to200: -1.
+    MC_DYJetsToLL_M-50_HT-200to400: -1.
+    MC_DYJetsToLL_M-50_HT-400to600: -1.
+    MC_DYJetsToLL_M-50_HT-600to800: -1.
+    MC_DYJetsToLL_M-50_HT-800to1200: -1.
+    MC_DYJetsToLL_M-50_HT-1200to2500: -1.
+    MC_DYJetsToLL_M-50_HT-2500toInf: -1.
+
+    MC_WplusH_HToBB_WToLNu_M-125: -1.
+    MC_WminusH_HToBB_WToLNu_M-125: -1.
+    MC_ZH_HToBB_ZToLL_M-125: -1.
+
+    MC_WW: -1.
+    MC_WZ: -1.
+    MC_ZZ: -1.
+
+    DATA: 1
+
+
+  test_size: 0.2
+  shuffle: true
+  num_workers: 0
+
+  # njet reweighting computed on the fly
+  weights:
+    #njet_reweighting:
+    #  file: "/eos/home-g/gbonomel/tth/dctr/training_datasets/dataset_dctr_4j3b_reweighting_map.yaml"
+    #  key: baseline
+
+# Each region below is saved as a separate dataset named after the region (e.g. *_ttlf0p20_train_*.parquet)
+cuts:
+  apply_cr_cuts: false
+  #ttlf0p20:
+  #  ttlf_max: 0.2
+  #tthbb0p40To0p60_ttlf0p30:
+  #  tthbb_transformed_min: 0.5
+  #  tthbb_transformed_max: 0.8
+  #  ttlf_max: 0.5
